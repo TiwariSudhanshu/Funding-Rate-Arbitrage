@@ -132,6 +132,8 @@ export interface EngineState {
   positions: PaperPosition[];
   portfolio: PortfolioSummary;
   autoTrade: boolean;
+  /** Bot username (no @) for t.me links in the UI. */
+  telegramBotUsername: string;
 }
 
 /** Historical + live series for one pair (for the chart + sparklines). */

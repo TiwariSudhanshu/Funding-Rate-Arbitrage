@@ -253,6 +253,7 @@ export class Engine extends EventEmitter {
       positions: this.paper.positions,
       portfolio: this.paper.summary(),
       autoTrade: this.autoTrade,
+      telegramBotUsername: config.telegramBotUsername,
     };
   }
 

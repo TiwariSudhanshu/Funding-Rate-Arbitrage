@@ -2,6 +2,7 @@
 
 import { ArrowRightLeft } from "lucide-react";
 import { AnimatedNumber } from "@/components/animated-number";
+import { TelegramDialog } from "@/components/telegram-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -92,6 +93,8 @@ export function TopBar({
             </span>
             <Switch checked={state.autoTrade} onCheckedChange={onAutoTradeChange} />
           </label>
+
+          <TelegramDialog username={state.telegramBotUsername} />
         </div>
       </div>
     </header>

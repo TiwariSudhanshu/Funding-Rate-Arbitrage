@@ -56,6 +56,12 @@ export const config = {
 
   telegramBotToken: process.env.TELEGRAM_BOT_TOKEN ?? "",
 
+  /** Bot username (without @) — powers the dashboard's "Open in Telegram" link. */
+  telegramBotUsername: (process.env.TELEGRAM_BOT_USERNAME || "fundingarb_demo_bot").replace(
+    /^@/,
+    "",
+  ),
+
   /** Where simulation state (positions, telegram chats) is persisted. */
   dataDir: process.env.DATA_DIR ?? "data",
 } as const;
