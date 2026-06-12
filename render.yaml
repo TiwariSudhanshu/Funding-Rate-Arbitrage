@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: funding-arb
+    runtime: node
+    # Singapore — Binance/Bybit geo-block US datacenter IPs (HTTP 451/403),
+    # so this service must NOT run in Render's default Oregon region.
+    region: singapore
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/state
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false # set in the Render dashboard, never committed
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false
